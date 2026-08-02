@@ -61,6 +61,7 @@
 .hero,
 .about,
 .resume,
+.media,
 .links,
 .footer {
   animation: rise 0.8s ease both;
@@ -74,8 +75,12 @@
   animation-delay: 0.18s;
 }
 
+.media {
+  animation-delay: 0.22s;
+}
+
 .links {
-  animation-delay: 0.26s;
+  animation-delay: 0.28s;
 }
 
 .footer {
@@ -111,10 +116,111 @@
 
 .about,
 .resume,
+.media,
 .links {
   margin-top: clamp(2.75rem, 6vh, 3.75rem);
   padding-top: clamp(1.75rem, 4vh, 2.25rem);
   border-top: 1px solid var(--line);
+}
+
+.media-intro {
+  margin: 0 0 1.5rem;
+  max-width: 36rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.media-block + .media-block {
+  margin-top: 1.75rem;
+}
+
+.media-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.media-block-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.media-block-head a {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  transition: color 160ms ease;
+}
+
+.media-block-head a:hover,
+.media-block-head a:focus-visible {
+  color: var(--baby-blue-deep);
+  outline: none;
+}
+
+.clip-grid,
+.tiktok-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.clip-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tiktok-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+}
+
+.embed-frame {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, white 70%, var(--baby-blue));
+  box-shadow: var(--shadow);
+}
+
+.embed-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #0e0e10;
+}
+
+.embed-clip iframe,
+.embed-vod iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.embed-tiktok {
+  width: min(100%, 280px);
+  background: color-mix(in srgb, white 72%, var(--baby-pink-soft));
+}
+
+.embed-tiktok iframe {
+  height: 520px;
+}
+
+.embed-frame figcaption {
+  padding: 0.7rem 0.9rem 0.85rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.embed-frame figcaption a {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.embed-frame figcaption a:hover,
+.embed-frame figcaption a:focus-visible {
+  color: var(--ink);
+  outline: none;
 }
 
 .section-title {
@@ -258,6 +364,22 @@
   }
 }
 
+@media (max-width: 640px) {
+  .clip-grid,
+  .tiktok-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .embed-tiktok {
+    width: min(100%, 320px);
+    justify-self: center;
+  }
+
+  .embed-tiktok iframe {
+    height: 560px;
+  }
+}
+
 @media (max-width: 560px) {
   .shell {
     width: min(100% - 1.75rem, 720px);
@@ -274,12 +396,19 @@
     align-items: center;
     gap: 0.55rem;
   }
+
+  .media-block-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero,
   .about,
   .resume,
+  .media,
   .links,
   .footer,
   .blob {

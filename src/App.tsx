@@ -1,4 +1,5 @@
 import './App.css'
+import { Highlights } from './Highlights'
 
 const socials = [
   {
@@ -85,6 +86,8 @@ function App() {
             ))}
           </ul>
         </section>
+
+        <Highlights />
 
         <section className="links" aria-labelledby="links-heading">
           <h2 id="links-heading" className="section-title">
