@@ -13,6 +13,11 @@ export const twitchClips = [
 
 export const tiktokVideos = [
   {
+    id: '7668903286430305544',
+    title: 'Last climb of the day',
+    href: 'https://www.tiktok.com/@cassiejt.ttv/video/7668903286430305544',
+  },
+  {
     id: '7668388808009747719',
     title: 'First outdoor climbing session',
     href: 'https://www.tiktok.com/@cassiejt.ttv/video/7668388808009747719',

@@ -96,7 +96,7 @@ export function Highlights() {
             <figure key={video.id} className="embed-frame embed-tiktok">
               <iframe
                 title={`TikTok: ${video.title}`}
-                src={`https://www.tiktok.com/embed/v2/${video.id}`}
+                src={`https://www.tiktok.com/player/v1/${video.id}?music_info=0&description=0&autoplay=0&loop=0&rel=0`}
                 allow="encrypted-media; fullscreen; picture-in-picture"
                 allowFullScreen
                 loading="lazy"
